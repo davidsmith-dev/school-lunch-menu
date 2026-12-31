@@ -78,18 +78,12 @@ main:focus, h2:focus { outline: none; }
   color: #ffffff;
   padding-block: 0.75rem;
 }
-.site-header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
 .school { font-weight: 600; }
 .demo-note { font-size: 0.925rem; color: #ffe3a3; }
 h1 { font-size: 1.75rem; }
 
 /* Buttons and inputs are at least 44px tall, so they are easy to tap. */
-button, input[type="search"], .main-button, summary {
+button, input[type="search"], summary {
   min-height: 2.75rem;
   font: inherit;
 }
@@ -107,24 +101,7 @@ button:disabled {
   background: transparent;
   cursor: not-allowed;
 }
-.quiet-button {
-  background: transparent;
-  color: #ffffff;
-  border-color: #ffffff;
-}
 .site-header :focus-visible { outline-color: #ffd37a; }
-.main-button {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  padding: 0.6rem 1.25rem;
-  border: 0;
-  border-radius: 0.5rem;
-  background: var(--brand);
-  color: var(--on-brand);
-  font-weight: 600;
-  text-decoration: none;
-}
 
 /* Notices */
 .notice, .allergy-note {
@@ -222,7 +199,3 @@ section.day .empty-day { padding: 0.35rem 0 0.6rem; }
 .day summary h3 { display: inline; margin-right: 0.5rem; }
 .day summary .hint { white-space: nowrap; }
 .day .stations { margin-top: 0.75rem; }
-
-/* Sign-in page */
-main.sign-in { max-width: 34rem; padding-block: 3rem; }
-.sign-in h2 { font-size: 1.125rem; margin-top: 1rem; }

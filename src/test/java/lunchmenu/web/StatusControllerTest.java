@@ -10,7 +10,7 @@ import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
 /** Loads only the web layer and sends it pretend requests, so no real server is needed. */
 @WebMvcTest(StatusController.class)
-@AutoConfigureMockMvc(addFilters = false) // sign-in has its own tests
+@AutoConfigureMockMvc(addFilters = false) // security has its own tests
 class StatusControllerTest {
 
     @Autowired

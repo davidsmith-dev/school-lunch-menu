@@ -4,7 +4,6 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -12,10 +11,10 @@ import org.springframework.http.MediaType;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
- * Refuses menu requests from anyone who sends too many.
+ * Refuses menu requests from a network address that sends too many.
  *
- * <p>Signed-in students are counted by session, not by network address. A whole school often shares
- * one address, so counting by address would block everyone at lunch.
+ * <p>A whole school often shares one address, so the limit must leave room for everyone at lunch. It
+ * is there to stop a runaway program, not a busy student.
  */
 class RateLimitFilter extends OncePerRequestFilter {
 
@@ -33,9 +32,7 @@ class RateLimitFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain next)
             throws ServletException, IOException {
-        HttpSession session = request.getSession(false);
-        String visitor = session != null ? "session " + session.getId() : "address " + request.getRemoteAddr();
-        if (limiter.allow(visitor)) {
+        if (limiter.allow(request.getRemoteAddr())) {
             next.doFilter(request, response);
             return;
         }

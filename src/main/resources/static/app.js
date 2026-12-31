@@ -7,7 +7,6 @@ const RELOAD_AFTER_MS = 15 * 60 * 1000;
 const page = {
   demoNote: document.getElementById('demo-note'),
   outdatedNote: document.getElementById('outdated-note'),
-  signOut: document.getElementById('sign-out'),
   showToday: document.getElementById('show-today'),
   showWeek: document.getElementById('show-week'),
   filters: document.getElementById('filters'),
@@ -40,10 +39,6 @@ async function fetchMenu(date) {
     response = await fetch(date ? `/api/menu?date=${encodeURIComponent(date)}` : '/api/menu');
   } catch {
     throw new Error('We could not reach the menu. Check your internet connection and try again.');
-  }
-  if (response.status === 401) {
-    location.assign('/login.html');
-    return new Promise(() => {}); // the page is about to change, so never finish
   }
   if (!response.ok) {
     const problem = await response.json().catch(() => ({}));
@@ -86,7 +81,6 @@ function draw() {
   page.previousWeek.disabled = !week.previousWeek;
   page.nextWeek.disabled = !week.nextWeek;
   page.demoNote.hidden = !week.demo;
-  page.signOut.hidden = week.demo;
   page.outdatedNote.hidden = !week.outdated;
   page.outdatedNote.textContent = week.outdated
     ? `We cannot get the newest menu right now. This is the last one we saved, from ${formatTime(week.updatedAt)}.`
@@ -244,19 +238,6 @@ function create(tag, properties, ...children) {
   return element;
 }
 
-async function signOut() {
-  const token = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/)?.[1] ?? '';
-  const response = await fetch('/logout', {
-    method: 'POST',
-    headers: { 'X-XSRF-TOKEN': decodeURIComponent(token) },
-  }).catch(() => null);
-  if (response?.ok) {
-    location.assign('/login.html?signed-out');
-  } else {
-    page.resultCount.textContent = 'Sign out did not work. Close your browser to be safe.';
-  }
-}
-
 // ---------- Reacting to the student ----------
 
 function switchView(view) {
@@ -273,7 +254,6 @@ page.previousWeek.addEventListener('click', () => loadWeek(state.shownWeek.previ
 page.nextWeek.addEventListener('click', () => loadWeek(state.shownWeek.nextWeek));
 page.search.addEventListener('input', () => state.thisWeek && draw());
 page.filters.addEventListener('submit', (event) => event.preventDefault());
-page.signOut.addEventListener('click', signOut);
 
 // A Chromebook may wake up on a new day with this page still open.
 document.addEventListener('visibilitychange', () => {

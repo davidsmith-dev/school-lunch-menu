@@ -19,7 +19,7 @@ class LunchMenuApplicationTest {
     private MockMvcTester mvc;
 
     @Test
-    void demoModeShowsMadeUpMenusWithoutSignIn() {
+    void demoModeShowsMadeUpMenus() {
         assertThat(mvc.get().uri("/api/menu")).hasStatusOk().bodyJson()
                 .hasPathSatisfying("$.demo", demo -> assertThat(demo).isEqualTo(true))
                 .hasPathSatisfying("$.days.length()", days -> assertThat(days).isEqualTo(7));

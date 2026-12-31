@@ -4,7 +4,7 @@ import java.time.Clock;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Counts requests per visitor and starts over every minute, so the counts never pile up. */
+/** Counts requests per network address and starts over every minute, so the counts never pile up. */
 class RateLimiter {
 
     private final int requestsPerMinute;
@@ -17,12 +17,12 @@ class RateLimiter {
         this.clock = clock;
     }
 
-    synchronized boolean allow(String visitor) {
+    synchronized boolean allow(String address) {
         long minute = clock.instant().getEpochSecond() / 60;
         if (minute != currentMinute) {
             counts.clear();
             currentMinute = minute;
         }
-        return counts.merge(visitor, 1, Integer::sum) <= requestsPerMinute;
+        return counts.merge(address, 1, Integer::sum) <= requestsPerMinute;
     }
 }

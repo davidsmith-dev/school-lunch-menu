@@ -25,7 +25,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
 @WebMvcTest(MenuController.class)
-@AutoConfigureMockMvc(addFilters = false) // sign-in has its own tests
+@AutoConfigureMockMvc(addFilters = false) // security has its own tests
 class MenuControllerTest {
 
     private static final LocalDate SUNDAY = LocalDate.of(2030, 3, 3);
