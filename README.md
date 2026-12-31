@@ -1,6 +1,6 @@
 # McMahon Lunch Menu
 
-[![Tests](https://github.com/davids-gif-crypto/school-lunch-menu/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/davids-gif-crypto/school-lunch-menu/actions/workflows/tests.yml)
+[![Tests](https://github.com/davidsmith-dev/school-lunch-menu/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/davidsmith-dev/school-lunch-menu/actions/workflows/tests.yml)
 
 A web app that shows students at Brien McMahon High School what's for lunch today.
 
