@@ -5,7 +5,7 @@
 A web app that shows today's school lunch to students at Brien McMahon High School in
 Norwalk, CT. It is built with Java 21, Spring Boot, SQLite and plain HTML, CSS and JavaScript.
 
-![Today's lunch on a laptop: the date, the days of the week, the main special and more specials, all made up](docs/images/today.png)
+![Today's lunch on a laptop: the date, the days of the week, the main special and more specials, all made up](images/today.png)
 
 **Status:** the app works with real menus on my own computer and in demo mode with made-up ones. It
 is not online.
@@ -29,8 +29,8 @@ straight to today's lunch and lets students search it or hide foods by allergen 
 - Demo mode with made-up menus
 
 <p>
-  <img src="docs/images/phone.png" width="250" alt="Today's lunch on a phone">
-  <img src="docs/images/week-filtered.png" width="560" alt="Week view with a card for each day, foods labeled milk or egg hidden, and a closed day">
+  <img src="images/phone.png" width="250" alt="Today's lunch on a phone">
+  <img src="images/week-filtered.png" width="560" alt="Week view with a card for each day, foods labeled milk or egg hidden, and a closed day">
 </p>
 
 ## Try the demo
