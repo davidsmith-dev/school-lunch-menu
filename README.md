@@ -5,7 +5,7 @@
 A web app that shows today's school lunch to students at Brien McMahon High School in
 Norwalk, CT. It is built with Java 21, Spring Boot, SQLite and plain HTML, CSS and JavaScript.
 
-![Today's lunch on a laptop, showing made-up foods grouped by station](docs/images/today.png)
+![Today's lunch on a laptop: the date, the days of the week, the main special and more specials, all made up](docs/images/today.png)
 
 **Status:** the app works with real menus on my own computer and in demo mode with made-up ones. It
 is not online.
@@ -19,6 +19,7 @@ straight to today's lunch and lets students search it or hide foods by allergen 
 ## Features
 
 - Today's lunch first, plus a week view
+- The day's specials at the top, with the foods served every day listed below them
 - Search by food, description or station
 - Hide foods by allergen label, with a reminder to check with cafeteria staff
 - Clear messages for weekends, closed days and menus that are not posted yet
@@ -29,7 +30,7 @@ straight to today's lunch and lets students search it or hide foods by allergen 
 
 <p>
   <img src="docs/images/phone.png" width="250" alt="Today's lunch on a phone">
-  <img src="docs/images/week-filtered.png" width="560" alt="Week view with foods labeled milk or egg hidden and a closed day">
+  <img src="docs/images/week-filtered.png" width="560" alt="Week view with a card for each day, foods labeled milk or egg hidden, and a closed day">
 </p>
 
 ## Try the demo
@@ -87,7 +88,7 @@ flowchart LR
 
 ```bash
 ./mvnw verify
-node --test src/test/js/menu-filter.test.js
+node --test src/test/js/*.test.js
 ```
 
 GitHub Actions runs both on every push, then builds the Docker image and checks that it serves the
@@ -138,6 +139,8 @@ limit sees each visitor's address instead of the proxy's.
 
 - Reading an API's real answers beats guessing. The address, the empty weekends and the blank
   holiday names all came from checking.
+- Real data should shape the design. Most of the real menu repeats every day, so the page leads with
+  what changes.
 - Missing information needs its own message. "No label" and "no allergens" are very different.
 - Outages are normal. Saving the last good answer turns an error page into a small notice.
 - The easiest data to protect is data you never keep.
