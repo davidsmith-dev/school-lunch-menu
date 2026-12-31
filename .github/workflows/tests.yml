@@ -28,8 +28,8 @@ jobs:
       - name: Build and run all Java tests
         run: ./mvnw -B -ntp verify
 
-      - name: Test the search and allergen filter
-        run: node --test src/test/js/menu-filter.test.js
+      - name: Test the page's search, filter, specials and icons
+        run: node --test src/test/js/*.test.js
 
   docker:
     runs-on: ubuntu-latest
