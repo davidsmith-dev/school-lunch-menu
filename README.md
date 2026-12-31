@@ -7,9 +7,8 @@ Norwalk, CT. It is built with Java 21, Spring Boot, SQLite and plain HTML, CSS a
 
 ![Today's lunch on a laptop, showing made-up foods grouped by station](docs/images/today.png)
 
-**Status:** the app works in demo mode with made-up menus. It is not deployed. Sign-in passes
-tests against a fake Google server, but it has not been used with real school accounts. That needs
-approval from the school district's IT department first.
+**Status:** the app works with real menus on my own computer and in demo mode with made-up ones. It
+is not online.
 
 ## The problem
 
@@ -25,7 +24,8 @@ straight to today's lunch and lets students search it or hide foods by allergen 
 - Clear messages for weekends, closed days and menus that are not posted yet
 - If the menu source is down, shows the last saved menu and when it was saved
 - Works on phones and Chromebooks, by keyboard and with dark mode
-- Demo mode that needs no account
+- No account or login needed
+- Demo mode with made-up menus
 
 <p>
   <img src="docs/images/phone.png" width="250" alt="Today's lunch on a phone">
@@ -57,7 +57,7 @@ All foods in demo mode are made up. It never contacts the real menu source.
 flowchart LR
     student["Student's browser"] --> security
     subgraph app["Spring Boot app"]
-        security["Security<br/>school sign-in, request limits"] --> web["Web layer<br/>MenuController"]
+        security["Security<br/>read-only access, request limits"] --> web["Web layer<br/>MenuController"]
         web --> service["Business logic<br/>MenuService"]
         service --> store["Storage<br/>SqliteMenuStore"]
         service --> source{"MenuSource"}
@@ -80,7 +80,7 @@ flowchart LR
 | `menu` | The rules: which week, how fresh, and what to do in an outage |
 | `storage` | Saves menus in SQLite |
 | `web` | Turns menus into JSON and errors into short messages |
-| `security` | Sign-in, request limits and browser protections |
+| `security` | Read-only access, request limits and browser protections |
 | `demo` | Made-up menus |
 
 ## Testing
@@ -91,29 +91,28 @@ node --test src/test/js/menu-filter.test.js
 ```
 
 GitHub Actions runs both on every push, then builds the Docker image and checks that it serves the
-demo. Tests use made-up menus and never contact Nutrislice or Google. They cover:
+demo. Tests use made-up menus and never contact Nutrislice. They cover:
 
 - normal menus, missing fields, bad data, oversized answers, slow servers and outages
 - 200 students opening the app at once, which must cause only one download
-- a complete sign-in against a fake Google that signs real tokens. Personal accounts, other
-  schools, forged tokens and expired tokens must all be refused.
+- requests that try to change something, which must be refused
+- one address sending too many requests, which must not slow down anyone else
 
 ## Security and privacy
 
-- **School accounts only.** The server checks the school domain in Google's signed token. Hiding a
-  button in the browser would not be enough, because anyone can edit a page.
-- **Almost no student data.** After that check, the app forgets who signed in. It does not save
-  names, emails or Google IDs. Search and allergy choices never leave the student's device.
-- **Safe by default.** Without a school domain setting, the real app refuses to start. It also only
-  accepts connections from its own computer unless told otherwise.
+- **No accounts and no student data.** The app has no login and sets no cookies. It never asks for a
+  name or an email. Search and allergy choices never leave the student's device.
+- **Read-only.** The app only shows menus and refuses requests that try to change something.
+- **Private by default.** It only accepts connections from its own computer unless told otherwise.
 - **Outside data is not trusted.** Menus are checked for shape, size and dates, and shown as plain
   text so they cannot run code on the page.
-- **Fair use.** Menus are reused for two hours, and each student has a request limit.
-- **Secrets stay out of the code.** They come from environment variables. See `.env.example`.
+- **Fair use.** Menus are reused for two hours, so more visitors do not mean more downloads. Each
+  network address also has a request limit, set high because a whole school can share one address.
+- **No secrets.** The app needs no passwords or API keys.
 
-**One limit to know about:** a Google domain usually covers a whole school district, and the token
-does not say which school a student attends. Limiting the app to one school also needs the
-district's IT department to allow it for that school's group only.
+**One tradeoff to know about:** without a login, anyone who can reach the app can see the menu. An
+earlier version allowed school Google accounts only. That needed approval from the district's IT
+department, so I removed it.
 
 ### Allergen labels
 
@@ -125,19 +124,15 @@ dietary filter.
 
 The menus belong to the school and its providers, so please get their permission first.
 
-1. In Google Cloud, create an OAuth client for a web application. Add this redirect address:
-   `http://localhost:8080/login/oauth2/code/google`
-2. Copy `.env.example` to `.env` and fill it in. Git ignores `.env`.
-3. Start the app:
-
 ```bash
-set -a; source .env; set +a
 ./mvnw spring-boot:run
 ```
 
-Before putting it online, it needs approval from the district's IT department, an HTTPS address, and
-a test with real school accounts. Behind an HTTPS proxy, also set
-`SERVER_FORWARD_HEADERS_STRATEGY=native`.
+Open <http://localhost:8080>. Saved menus go in a file called `menus.db`, which Git ignores.
+
+Before putting it online, make sure that permission covers a page anyone can open, and use an HTTPS
+address. Behind an HTTPS proxy, also set `SERVER_FORWARD_HEADERS_STRATEGY=native` so the request
+limit sees each visitor's address instead of the proxy's.
 
 ## Lessons from this project
 
@@ -149,7 +144,7 @@ a test with real school accounts. Behind an HTTPS proxy, also set
 
 ## Future improvements
 
-- Test with real school accounts after IT approval
+- Put the app online with HTTPS once permission for a public page is confirmed
 - Ask Nutrislice "has this changed?" before downloading a whole week again
 - Notify students when a favorite food is on the menu, without storing who they are
 - Add automated accessibility and browser tests
