@@ -1,6 +1,6 @@
 # McMahon Lunch Menu
 
-[![Tests](https://github.com/davids-gif-crypto/school-lunch-menu/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/davids-gif-crypto/school-lunch-menu/actions/workflows/tests.yml)
+[![Tests](https://github.com/davidsmith-dev/school-lunch-menu/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/davidsmith-dev/school-lunch-menu/actions/workflows/tests.yml)
 
 A web app that shows today's school lunch to students at Brien McMahon High School in
 Norwalk, CT. It is built with Java 21, Spring Boot, SQLite and plain HTML, CSS and JavaScript.
